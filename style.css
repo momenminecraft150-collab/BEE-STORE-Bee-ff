@@ -1191,3 +1191,15 @@ html:not(.no-anim):not(.perf-lite) .bs-field{transition:transform .3s cubic-bezi
 html:not(.no-anim):not(.perf-lite) .bs-field:focus-within{transform:translateY(-2px) scale(1.015);box-shadow:0 0 0 3px rgba(var(--ar),.18),0 18px 40px -14px rgba(var(--ar),.5)}
 }
 
+
+/* ===== تخطي الروابط ===== */
+.skipcard{align-items:stretch;text-align:center}
+.skip-arrows{display:flex;flex-direction:column;align-items:center;color:var(--a);line-height:0;margin:.15rem 0}
+.skip-arrows svg{width:2.4rem;height:1.5rem;animation:skipBob 1.3s ease-in-out infinite}
+.skip-arrows svg+svg{margin-top:-.55rem;animation-delay:.18s;opacity:.65}
+@keyframes skipBob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce){.skip-arrows svg{animation:none}}
+.skip-lab{font-weight:900;font-size:1.05rem}
+.skip-in{width:100%;padding:.8rem;border-radius:.75rem;border:2px solid var(--a);background:var(--panel);color:var(--t);font:700 1rem Cairo,system-ui,sans-serif;text-align:left}
+.skip-in:focus{outline:2px solid var(--a2);outline-offset:2px}
+

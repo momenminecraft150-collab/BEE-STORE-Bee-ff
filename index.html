@@ -90,7 +90,7 @@
         <div class="pic" data-pic="new"><svg viewBox="0 0 160 100" aria-hidden="true"><polygon class="pburst" points="80.0,14.0 87.2,23.0 98.0,18.8 99.8,30.2 111.2,32.0 107.0,42.8 116.0,50.0 107.0,57.2 111.2,68.0 99.8,69.8 98.0,81.2 87.2,77.0 80.0,86.0 72.8,77.0 62.0,81.2 60.2,69.8 48.8,68.0 53.0,57.2 44.0,50.0 53.0,42.8 48.8,32.0 60.2,30.2 62.0,18.8 72.8,23.0"/><text x="80" y="57" text-anchor="middle" class="ptxt">NEW</text></svg></div>
         <h3>الحاجات الجديدة</h3>
         <p>أحدث العروض والإضافات في المتجر</p>
-        <span class="go">من 10 ج.م، ادخل</span>
+        <span class="go">ادخل</span>
       </button>
 
       <button class="portal wide" id="pcPortal" onclick="go('pc')">
@@ -185,12 +185,16 @@
     <h2>الحاجات الجديدة</h2>
     <p class="sub">أحدث العروض والإضافات في المتجر.</p>
     <div class="grid">
-      <div class="card star">
-        <span class="tag">تجربة 3 أيام</span>
-        <h3>كشف أماكن</h3>
-        <div class="price">10 ج.م<small>$0.2</small></div>
-        <ul><li>تجربة 3 أيام</li><li>هدية: فري فاير بيتا للموبايل مجاناً</li><li>تسليم فوري</li><li>دعم فني بعد الشراء</li></ul>
-        <button class="btn" data-add="كشف أماكن (تجربة 3 أيام + هدية فري فاير بيتا)" data-price="10">أضف للصندوق</button>
+      <div class="card star skipcard" id="skipCard">
+        <h3>تخطي الروابط</h3>
+        <div class="skip-arrows" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <label class="skip-lab" for="skipLink">ادخال الرابط</label>
+        <input id="skipLink" class="skip-in" type="url" inputmode="url" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://">
+        <button type="button" class="btn" id="skipSend">ابعت الرابط</button>
+        <div id="skipNote" class="total" aria-live="polite"></div>
       </div>
     </div>
   </section>
