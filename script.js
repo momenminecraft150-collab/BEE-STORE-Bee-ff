@@ -519,7 +519,7 @@ go("home");
   /* العنصر اللي في نص الشاشة بيتضيء ويكبر شوية */
   var mf=new IntersectionObserver(function(es){es.forEach(function(en){en.target.classList.toggle('mf',en.isIntersecting)})},{rootMargin:'-38% 0px -38% 0px'});
   function watch(){Array.prototype.forEach.call(d.querySelectorAll('.card,.portal,.steps div,.feat div,.soc'),function(x){if(!x.__mf){x.__mf=1;mf.observe(x)}})}
-  watch();setInterval(watch,4000);
+  watch();setInterval(function(){if(!document.hidden)watch()},4000);
   /* ذيل شرارات ورا صباعك */
   var cols=['#7ee8ff','#d9f7ff','#2fd4ff','#ffffff'],last=0;
   d.addEventListener('touchmove',function(ev){
@@ -702,7 +702,7 @@ go("home");
   if(!('IntersectionObserver' in window))return;
   var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('vis-off',!e.isIntersecting)})},{rootMargin:'120px 0px'});
   function w(){document.querySelectorAll('section,.cta,.contact,footer').forEach(function(x){if(!x.__vo){x.__vo=1;io.observe(x)}})}
-  w();setInterval(w,4000);
+  w();setInterval(function(){if(!document.hidden)w()},4000);
 })();
 ;
 (function(){
@@ -1411,3 +1411,21 @@ if(typeof applyLang==="function"){
 }
 refresh();
 })();
+
+/* BEE REALISM: ميل ثلاثي الأبعاد + لمعة ضوء بتتبع الماوس (100% بس، ماوس بس) */
+(function(){var R=document.documentElement,cur=null,q=0,ev;
+function on(){return !R.classList.contains("no-anim")&&!R.classList.contains("perf-lite")&&!matchMedia("(prefers-reduced-motion:reduce)").matches}
+function clear(){if(cur){cur.classList.remove("bx-t");cur.style.transform="";cur=null}}
+function frame(){q=0;if(!ev||!on()){clear();return}
+ var t=ev.target&&ev.target.closest&&ev.target.closest(".card,.portal");
+ if(t!==cur){clear();cur=t;if(cur)cur.classList.add("bx-t")}
+ if(!cur)return;var b=cur.getBoundingClientRect(),x=(ev.clientX-b.left)/b.width,y=(ev.clientY-b.top)/b.height;
+ cur.style.setProperty("--ry",((x-.5)*9).toFixed(2)+"deg");cur.style.setProperty("--rx",((.5-y)*9).toFixed(2)+"deg");
+ cur.style.setProperty("--gx",(x*100).toFixed(1)+"%");cur.style.setProperty("--gy",(y*100).toFixed(1)+"%")}
+addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;ev=e;if(!q)q=requestAnimationFrame(frame)},{passive:true});
+document.addEventListener("pointerleave",clear);addEventListener("blur",clear);
+})();
+
+/* BEE APP: تثبيت الموقع كتطبيق (بيشتغل على https أو localhost بس) */
+(function(){if(!("serviceWorker" in navigator)||!/^https?:$/.test(location.protocol))return;
+addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});})();

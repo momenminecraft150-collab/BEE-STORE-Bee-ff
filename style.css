@@ -1167,3 +1167,27 @@ html[dir=rtl] #baSend .snd{transform:scaleX(-1)}
 .poses i{height:100%;background:center bottom/contain no-repeat}
 .poses .p1{aspect-ratio:520/1337;background-image:var(--char)}
 .poses .p4{aspect-ratio:285/640;background-image:var(--char4)}
+
+/* ===== BEE REALISM (100%): بيشتغل بس لما الأنيميشن 100% ===== */
+.bs-box{margin-inline:auto;max-width:34rem}
+.bs-field{height:3.1rem;border-radius:1.1rem;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0)),var(--panel);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 10px 30px -12px rgba(0,0,0,.55)}
+.bs-field input{font-size:1.05rem}
+@media (prefers-reduced-motion:no-preference){
+html:not(.no-anim):not(.perf-lite) .card,html:not(.no-anim):not(.perf-lite) .portal{
+  --rx:0deg;--ry:0deg;--gx:50%;--gy:0%;position:relative;
+  box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 2px 4px rgba(0,0,0,.28),0 12px 24px -8px rgba(0,0,0,.42),0 30px 60px -24px rgba(0,0,0,.5);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+html:not(.no-anim):not(.perf-lite) .card.bx-t,html:not(.no-anim):not(.perf-lite) .portal.bx-t{
+  transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0) scale(1.02);transition:transform .08s linear,box-shadow .2s;
+  box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 18px 30px -10px rgba(0,0,0,.5),0 44px 80px -28px rgba(0,0,0,.6)}
+html:not(.no-anim):not(.perf-lite) .card::after,html:not(.no-anim):not(.perf-lite) .portal::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(260px circle at var(--gx) var(--gy),rgba(255,255,255,.16),transparent 60%)}
+html:not(.no-anim):not(.perf-lite) .card.bx-t::after,html:not(.no-anim):not(.perf-lite) .portal.bx-t::after{opacity:1}
+html:not(.no-anim):not(.perf-lite) .card:active,html:not(.no-anim):not(.perf-lite) .portal:active,html:not(.no-anim):not(.perf-lite) .btn:active{transform:scale(.97);transition:transform .12s}
+html:not(.no-anim):not(.perf-lite) .hero{animation:bxBreath 7s ease-in-out infinite alternate}
+@keyframes bxBreath{from{background-position:50% 0}to{background-position:50% 14px}}
+html:not(.no-anim):not(.perf-lite) .bs-field{transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .3s}
+html:not(.no-anim):not(.perf-lite) .bs-field:focus-within{transform:translateY(-2px) scale(1.015);box-shadow:0 0 0 3px rgba(var(--ar),.18),0 18px 40px -14px rgba(var(--ar),.5)}
+}
+
