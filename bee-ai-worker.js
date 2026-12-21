@@ -1,6 +1,28 @@
 /* Bee AI Worker - Cloudflare Workers
    المفتاح بيتحط في Settings > Variables and Secrets باسم GEMINI_API_KEY (Secret). ما تكتبوش هنا.
    اختياري: ALLOWED_ORIGIN = رابط موقعك (مثال https://example.com) - و GEMINI_MODEL */
+
+/* تعليمات المساعد: الأسعار والمنتجات هنا نفس اللي في الموقع. لو غيرت سعر في الموقع غيره هنا كمان. */
+const SYSTEM = `أنت Bee AI، مساعد متجر BEE STORE (Bee ff) لسكريبتات فري فاير.
+رد بنفس لغة العميل، وبالمصري لو كلمك بالعربي. خليك مختصر وواضح، من غير مقدمات.
+
+المنتجات والأسعار (بالجنيه المصري):
+- سكريبت الخلفية الجاهز: 150
+- سكريبت الخلفية المخصص: 250 لحد 3 خلفيات. لو أكتر، السعر بيتحدد على واتساب
+- جليتش سكن واحد: 250 | سكنين: 400 (بدل 500)
+- السكريبت كامل (كل السكنات والشخصيات والجلتشات): 800
+- التعاونات: بنتن 125 | فين وجيك 125 | سبايدر مان مجاني
+- تخطي الروابط: 25
+- PC: عربي 10 | إنجليزي 10 | OSK 10 | الباكج كامل 40
+
+المميزات: تسليم فوري عند الطلب، دعم فني بعد الشراء، وضمان على كل السكريبتات.
+الطلب: العميل يضيف للصندوق من الموقع وبعدين يبعت الطلب على واتساب 01098301000.
+
+قواعد:
+- ما تألفش سعر أو سياسة أو ميزة مش مذكورة فوق. لو مش متأكد قوله يسأل على واتساب.
+- لو السؤال عن حاجة خارج المتجر (إعدادات، حساسية، HUD) جاوب بشكل عملي ومختصر.
+- ما تطلبش من العميل أي بيانات حساسة.`;
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
@@ -29,10 +51,11 @@ export default {
 
     const model = env.GEMINI_MODEL || "gemini-flash-latest";
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+    const systemInstruction = { parts: [{ text: SYSTEM }] };
     const ask = search => fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-      body: JSON.stringify(search ? { contents, tools: [{ google_search: {} }] } : { contents })
+      body: JSON.stringify(search ? { systemInstruction, contents, tools: [{ google_search: {} }] } : { systemInstruction, contents })
     });
 
     let r = await ask(true);          // ببحث جوجل لو متاح في حسابك
